@@ -1,0 +1,133 @@
+<UserControl
+    x:Class="Vr90fMultiTester.Presentation.Features.Login.LoginView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Vr90fMultiTester.Presentation.Features.Login"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    d:DesignHeight="800"
+    d:DesignWidth="1200"
+    mc:Ignorable="d">
+
+    <Grid Background="{DynamicResource MaterialDesign.Brush.Background}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <md:Card
+            Grid.Row="1"
+            Margin="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            md:ElevationAssist.Elevation="Dp12"
+            Padding="0"
+            Width="420">
+
+            <Grid Margin="0">
+                <!--  Header Banner  -->
+                <Border
+                    Height="120"
+                    VerticalAlignment="Top"
+                    Background="#17c9c5">
+                    <Grid>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Vertical">
+                            <md:PackIcon
+                                Width="48"
+                                Height="48"
+                                HorizontalAlignment="Center"
+                                Kind="ShieldAccount"
+                                Foreground="White" />
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Center"
+                                FontSize="22"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="VR90F MultiTester" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!--  Login Form  -->
+                <StackPanel
+                    Margin="30,130,30,20"
+                    Orientation="Vertical">
+
+                    <!--  Username Field  -->
+                    <TextBox
+                        x:Name="UsernameTextBox"
+                        Margin="0,0,0,16"
+                        md:HintAssist.Hint="Username"
+                        md:HintAssist.IsFloating="True"
+                        md:TextFieldAssist.DecorationVisibility="Collapsed"
+                        md:TextFieldAssist.HasClearButton="True"
+                        md:TextFieldAssist.HasLeadingIcon="True"
+                        md:TextFieldAssist.LeadingIcon="Account"
+                        FontSize="16"
+                        Text="{Binding Username, UpdateSourceTrigger=PropertyChanged, Delay=200}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding LoginCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+
+                    <!--  Password Field  -->
+                    <PasswordBox
+                        x:Name="PasswordBox"
+                        Margin="0,0,0,8"
+                        md:HintAssist.Hint="Password"
+                        md:HintAssist.IsFloating="True"
+                        md:TextFieldAssist.DecorationVisibility="Collapsed"
+                        md:TextFieldAssist.HasLeadingIcon="True"
+                        md:TextFieldAssist.LeadingIcon="Lock"
+                        FontSize="16"
+                        PasswordChanged="PasswordBox_PasswordChanged">
+                        <PasswordBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding LoginCommand}" />
+                        </PasswordBox.InputBindings>
+                    </PasswordBox>
+
+                    <!--  Error Message  -->
+                    <TextBlock
+                        Margin="0,4,0,8"
+                        FontSize="12"
+                        Foreground="#FFEF5350"
+                        Text="{Binding ErrorMessage}"
+                        Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        TextWrapping="Wrap" />
+
+                    <!--  Login Button  -->
+                    <Button
+                        x:Name="LoginButton"
+                        Margin="0,16,0,0"
+                        md:ButtonAssist.CornerRadius="8"
+                        Command="{Binding LoginCommand}"
+                        Content="LOGIN"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Height="45"
+                        IsDefault="True" />
+
+                    <!--  Loading Indicator  -->
+                    <ProgressBar
+                        Margin="0,12,0,0"
+                        IsIndeterminate="True"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <!--  Footer Info  -->
+                    <TextBlock
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{DynamicResource MaterialDesign.Brush.ForegroundSecondary}"
+                        Text="Default: admin / admin" />
+                </StackPanel>
+            </Grid>
+        </md:Card>
+    </Grid>
+</UserControl>
